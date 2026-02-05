@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mercy, Be My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Comic Sans MS", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      padding-top: 60px;
+      color: #333;
+    }
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.2rem;
+    }
+    .buttons {
+      margin-top: 40px;
+    }
+    button {
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      border-radius: 12px;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+    .yes-button {
+      background: #ff4f81;
+      color: white;
+    }
+    .no-button {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mercy 💕</h1>
+  <p>Will you be my Valentine? 🥰</p>
+
+  <div class="buttons">
+    <button class="yes-button" onclick="handleYesClick()">Yes 😍</button>
+    <button class="no-button" onclick="handleNoClick()">No 🙈</button>
+  </div>
+
+  <script>
+    const messages = [
+      "Mercy pls 😢",
+      "Think again 😏",
+      "I’ll cook dinner 🍝",
+      "I’ll do the dishes 🧽",
+      "Unlimited hugs 🤗",
+      "Okay now you’re just teasing 😭"
+    ];
+    let messageIndex = 0;
+
+    function handleNoClick() {
+      const noButton = document.querySelector('.no-button');
+      const yesButton = document.querySelector('.yes-button');
+
+      noButton.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
+
+      const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+      );
+      yesButton.style.fontSize = `${currentSize * 1.4}px`;
+    }
+
+    function handleYesClick() {
+      document.body.innerHTML = `
+        <h1>YAYYY 💖💖💖</h1>
+        <p style="font-size:1.4rem;">Best decision ever, Mercy 😘</p>
+        <p style="font-size:1.2rem;">You’re officially my Valentine 💍</p>
+        <p style="font-size:2rem;">🥰🌹🍫</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
+
